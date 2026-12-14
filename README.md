@@ -398,7 +398,7 @@ MIT License allows:
 
 ### Data & Validation
 - **VitalDB Dataset**: Seoul National University Hospital
-- [Lee JS, et al. VitalDB: a high-fidelity multi-parameter vital signs database. Sci Data. 2019](https://github.com/vitaldb/vitaldb)
+- [Lee HC, et al. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. Sci Data. 2022;9:279](https://doi.org/10.1038/s41597-022-01411-5)
 
 ### Technical Stack
 - **Python 3.8+**: [python.org](https://www.python.org)

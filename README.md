@@ -278,30 +278,25 @@ digital-twin-icu/
 
 ---
 
-## 🏥 Clinical Integration
+## 🖥️ Deployment Options
 
-### Hospital EMR/EHR Integration
-
-Digital Twin ICU can be integrated into hospital systems in multiple ways:
+> **For educational and research use only.** Digital Twin ICU is not a medical device and has not been validated for clinical decision-making.
 
 #### Option 1: Web App (Simplest)
-- Hospital staff access Streamlit app via web browser
-- No IT infrastructure needed
-- No data stored locally
-- [See integration guide](docs/Hospital_Integration.md)
+- Access the Streamlit app via web browser
+- No local installation needed
+- No data stored on the server
+- [See usage guide](docs/Hospital_Integration.md)
 
-#### Option 2: API Integration
-- Custom API endpoint for hospital EHR
-- Batch predictions for multiple patients
-- Automated workflows
+#### Option 2: Python API
+- Batch predictions for patient cohorts (research datasets)
+- Reproducible analysis workflows
 - [See API documentation](src/)
 
 #### Option 3: Local Installation
-- Install on hospital server
-- Direct database integration
-- HIPAA-compliant deployment
+- Run on your own computer or institutional server
+- Useful for working with local de-identified research data
 - [See installation guide](docs/Installation_Guide.md)
-
 ---
 
 ## 📖 Educational Materials

@@ -1,17 +1,18 @@
 # Digital Twin ICU
 
-**Machine Learning Models for Predicting Postoperative Complications**
+**Machine Learning Models for Predicting Postoperative Complications — an educational and research tool**
 
-[![GitHub Stars](https://img.shields.io/github/stars/paracelsus12-crypto/digital-twin-icu?style=social)](https://github.com/paracelsus12-crypto/digital-twin-icu)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://digital-twin-icu.streamlit.app)
+
+> ⚠️ **Disclaimer.** Digital Twin ICU is an educational and research tool. It is not a medical device and must not be used for clinical decision-making. Model performance on external data (VitalDB) is substantially lower than on training data — see [Model Performance](#-model-performance).
 
 ---
 
 ## 🎯 Overview
 
-**Digital Twin ICU** is a comprehensive machine learning system for predicting postoperative complications in surgical patients. The system contains **32 pre-trained Random Forest models** predicting major complications across **5 surgical specialties**:
+**Digital Twin ICU** is a machine learning system for predicting postoperative complications in surgical patients, built for teaching clinical reasoning about perioperative risk. It contains **32 pre-trained Random Forest models** across **5 surgical specialties**:
 
 - 🫀 **Cardiac Surgery** (7 models)
 - 🏥 **Abdominal Surgery** (7 models)
@@ -34,6 +35,8 @@
 - **Vascular:** Amputation, Thrombosis
 - **Orthopedic:** Prosthetic Joint Infection (PJI), VTE
 
+The web app also includes thromboprophylaxis (VTE) recommendations aligned with the ESAIC 2024 guidelines (Eur J Anaesthesiol 2024; 41:561–569).
+
 ---
 
 ## 🚀 Quick Start
@@ -43,13 +46,17 @@
 Open the live Streamlit app:
 **[https://digital-twin-icu.streamlit.app](https://digital-twin-icu.streamlit.app)**
 
-No installation required! Upload patient data and get predictions in seconds.
+No installation required. Accept the educational disclaimer, select the surgery type, enter patient data and view the predicted risks.
 
-### Option 2: Google Colab (No Setup)
+> The free Streamlit Cloud tier puts the app to sleep after inactivity. If you see a "wake up" screen, click the button and wait about a minute.
 
-Click to run in your browser:
-- [Complete Version](https://colab.research.google.com/github/paracelsus12-crypto/digital-twin-icu/blob/main/google_colab/Complete.py)
-- [Basic Version](https://colab.research.google.com/github/paracelsus12-crypto/digital-twin-icu/blob/main/google_colab/ICU_Digital_Twin.py)
+### Option 2: Google Colab
+
+Ready-made scripts for running the app in Google Colab (used in the BUS-18 masterclass) are in [`google_colab/`](google_colab/):
+- [`Google_Colab_Complete.py`](google_colab/Google_Colab_Complete.py) — full version
+- [`Google_Colab_ICU_Digital_Twin.py`](google_colab/Google_Colab_ICU_Digital_Twin.py) — basic version
+
+Instructions are at the top of each script; step-by-step guidance in Ukrainian is in [`docs/Цифра_близнюк_Google_Colab.md`](docs/Цифра_близнюк_Google_Colab.md).
 
 ### Option 3: Local Installation
 
@@ -59,7 +66,7 @@ git clone https://github.com/paracelsus12-crypto/digital-twin-icu.git
 cd digital-twin-icu
 
 # Install dependencies
-pip install -r requirements.txt
+pip install -r web_app/requirements.txt
 
 # Run Streamlit app
 streamlit run web_app/streamlit_app_full.py
@@ -103,11 +110,17 @@ streamlit run web_app/streamlit_app_full.py
 | Infection | 0.913 | 0.53 |
 | Respiratory | 0.909 | 0.64 |
 
+External validation tables for vascular and orthopedic models are in preparation. Per-model metrics are stored in [`data/metrics/`](data/metrics/).
+
+### Interpreting these results
+
+External validation was performed on the open **VitalDB** dataset (6,388 surgical patients, Seoul National University Hospital). External AUCs (0.49–0.73) are markedly lower than training AUCs, indicating limited transferability between populations and clinical practices. This is a key limitation and the main focus of further work: recalibration and retraining on broader multicentre data.
+
 ---
 
 ## 💾 Features & Input Data
 
-### Required Patient Features (18-20 per surgery type)
+### Patient Features (18–20 per surgery type)
 
 **Demographics:**
 - Age, Sex, BMI, Weight, Height
@@ -126,82 +139,31 @@ streamlit run web_app/streamlit_app_full.py
 
 ---
 
-## 📚 Documentation
-
-### For Users
-- **[Installation Guide](docs/Installation_Guide.md)** - Step-by-step setup
-- **[Deployment Guide](docs/Hospital_Integration.md)** - Web, API and local deployment options
-- **[Clinical Examples](examples/)** - Real patient case studies
-- **[Ukrainian Documentation](docs/README_UA.md)** - Документація українською мовою
-
-### For Developers
-- **[Model Architecture](docs/Model_Architecture.md)** - Technical details
-- **[API Reference](src/)** - Python function documentation
-- **[Jupyter Notebooks](notebooks/)** - Example code & analysis
-
-### Academic
-- **[BUS-18 Masterclass](docs/BUS-18_Masterclass.md)** - Educational materials
-- **[Conference Presentation](presentations/)** - Slides & materials
-- **[Clinical Case Studies](notebooks/05_Clinical_Cases.ipynb)** - Real patient scenarios
-
----
-
 ## 🔧 Usage Examples
 
-### Example 1: Web App Interface
+### Example 1: Web App
 1. Visit [https://digital-twin-icu.streamlit.app](https://digital-twin-icu.streamlit.app)
-2. Select surgery type (Cardiac, Abdominal, Thoracic, Vascular, Orthopedic)
-3. Enter patient data
-4. Get predictions for all relevant complications
-5. View risk scores and visualizations
+2. Accept the educational disclaimer
+3. Select surgery type (Cardiac, Abdominal, Thoracic, Vascular, Orthopedic)
+4. Enter patient data
+5. View risk scores and visualizations for all relevant complications
 
-### Example 2: Python API
-
-```python
-from src.model_loader import load_model
-from src.prediction import predict_complications
-import pandas as pd
-
-# Load model
-model = load_model('cardiac', 'af')  # Cardiac AF model
-
-# Prepare patient data
-patient_data = pd.DataFrame({
-    'age': [65],
-    'sex': [1],  # 1=Male, 0=Female
-    'bmi': [28],
-    'creatinine': [0.9],
-    'hemoglobin': [13.5],
-    'glucose': [110],
-    'albumin': [3.8],
-    'diabetes': [0],
-    'hypertension': [1],
-    'asa_class': [3],
-    'emergency': [0],
-    'surgery_duration': [180],
-    'copd': [0],
-    'smoking': [0]
-})
-
-# Make prediction
-risk_score = model.predict_proba(patient_data)[0][1]
-print(f"AF Risk: {risk_score:.2%}")
-```
-
-### Example 3: Batch Predictions
+### Example 2: Loading a model in Python
 
 ```python
-from src.prediction import predict_batch
+import joblib
 
-# Load patient dataset
-patients = pd.read_csv('patients.csv')
+# Each model is a scikit-learn RandomForestClassifier saved with joblib
+model = joblib.load('models/cardiac/model_cardiac_af_v2.pkl')
 
-# Get predictions for all patients
-results = predict_batch(patients, surgery_type='cardiac')
+# Inspect the features the model expects
+print(model.feature_names_in_)
 
-# Save results
-results.to_csv('predictions.csv', index=False)
+# Prepare a pandas DataFrame with exactly these columns, then:
+# risk = model.predict_proba(patient_df)[:, 1]
 ```
+
+The web app loads the newest available version of each model (`_v3` → `_v2` → base); see [`web_app/streamlit_app_full.py`](web_app/streamlit_app_full.py).
 
 ---
 
@@ -209,130 +171,71 @@ results.to_csv('predictions.csv', index=False)
 
 ```
 digital-twin-icu/
-├── README.md                          ← You are here
-├── LICENSE                            (MIT License)
-├── requirements.txt                   (Python dependencies)
+├── README.md                     ← You are here
+├── LICENSE                       (MIT License + disclaimer)
+├── CITATION.cff                  (Citation metadata)
 │
 ├── web_app/
-│   ├── streamlit_app_full.py         (Interactive web application)
-│   ├── requirements.txt               (Streamlit dependencies)
-│   └── config.json                    (Configuration)
+│   ├── streamlit_app_full.py     (Main web application, v3.1)
+│   ├── streamlit_app_hybrid.py   (Hybrid version)
+│   ├── streamlit_app_fixed.py    (Cardiac-only version)
+│   └── requirements.txt          (Dependencies)
 │
 ├── models/
-│   ├── cardiac/                       (7 cardiac models)
-│   ├── abdominal/                     (7 abdominal models)
-│   ├── thoracic/                      (6 thoracic models)
-│   ├── vascular/                      (6 vascular models)
-│   ├── orthopedic/                    (6 orthopedic models)
-│   └── README.md                      (Model documentation)
+│   ├── cardiac/                  (7 models)
+│   ├── abdominal/                (7 models)
+│   ├── thoracic/                 (6 models)
+│   ├── vascular/                 (6 models)
+│   ├── orthopedic/               (6 models)
+│   └── model_*.pkl               (early cardiac models used by the hybrid/fixed apps)
 │
 ├── data/
-│   ├── training/                      (Training datasets)
-│   │   ├── cardiac_training_data_v2.csv
-│   │   ├── abdominal_training_data_v2.csv
-│   │   └── ...
-│   └── metrics/
-│       └── all_surgery_metrics_v2.json
+│   ├── training/                 (Training datasets, CSV)
+│   └── metrics/                  (Model metrics, JSON)
 │
-├── src/
-│   ├── model_loader.py               (Load pre-trained models)
-│   ├── prediction.py                 (Make predictions)
-│   ├── data_preprocessing.py         (Prepare data)
-│   ├── evaluation.py                 (Evaluate models)
-│   └── utils.py                      (Helper functions)
-│
-├── notebooks/
-│   ├── 01_Data_Exploration.ipynb
-│   ├── 02_Model_Loading.ipynb
-│   ├── 03_Making_Predictions.ipynb
-│   ├── 04_Hospital_Integration.ipynb
-│   └── 05_Clinical_Cases.ipynb
-│
-├── google_colab/
-│   ├── Complete.py                   (Full Colab version)
-│   ├── ICU_Digital_Twin.py           (Basic Colab version)
-│   └── README.md
-│
-├── examples/
-│   ├── cardiac_patient_example.json
-│   ├── abdominal_patient_example.json
-│   └── example_usage.py
-│
-├── presentations/
-│   ├── BUS-18_Masterclass.pptx
-│   ├── Digital_Twin_Overview_v1.pptx
-│   └── Digital_Twin_Overview_v2.pptx
-│
-├── docs/
-│   ├── README_UA.md                  (Українська документація)
-│   ├── Installation_Guide.md
-│   ├── Hospital_Integration.md
-│   ├── Model_Architecture.md
-│   ├── BUS-18_Masterclass.md
-│
-└── tests/
-    ├── test_model_loading.py
-    ├── test_predictions.py
-    └── test_data_preprocessing.py
+├── google_colab/                 (Scripts for running in Google Colab)
+├── presentations/                (Slides, PPTX)
+├── docs/                         (Documentation and teaching materials, Ukrainian)
+└── Валідація_ФП_1_ipynb.ipynb    (Validation notebook, atrial fibrillation)
 ```
 
 ---
 
-## 🖥️ Deployment Options
-
-> **For educational and research use only.** Digital Twin ICU is not a medical device and has not been validated for clinical decision-making.
-
-#### Option 1: Web App (Simplest)
-- Access the Streamlit app via web browser
-- No local installation needed
-- No data stored on the server
-- [See usage guide](docs/Hospital_Integration.md)
-
-#### Option 2: Python API
-- Batch predictions for patient cohorts (research datasets)
-- Reproducible analysis workflows
-- [See API documentation](src/)
-
-#### Option 3: Local Installation
-- Run on your own computer or institutional server
-- Useful for working with local de-identified research data
-- [See installation guide](docs/Installation_Guide.md)
----
-
 ## 📖 Educational Materials
 
-### For Medical Students & Residents
+Teaching materials are in Ukrainian and were developed for the BUS-18 masterclass (18th British-Ukrainian Symposium on Anaesthesiology).
 
-- **[BUS-18 Masterclass](docs/BUS-18_Masterclass.md)** - Complete educational curriculum
-- **[Clinical Cases](notebooks/05_Clinical_Cases.ipynb)** - Real patient scenarios
-- **[Case Testing](docs/Кейси_тест.md)** - Test your clinical judgment
+### For Medical Students & Residents
+- **[Materials for masterclass participants](docs/Для%20учасників%20майстер-класу.md)**
+- **[Case tests](docs/Кейси_тест.md)** — test your clinical judgment
 
 ### For Educators
-
-- **[Deployment Guide](docs/Hospital_Integration.md)** - How to run the app for teaching sessions
-- **[Implementation Guide](examples/)** - Step-by-step examples
-- **[FAQ & Troubleshooting](docs/FAQ.md)** - Common questions
+- **[BUS-18 masterclass instructions](docs/Інструкція%20для%20БУС-18%20Майстер-класу.md)**
+- **[Masterclass plan](docs/Майстер_клас_БУС_план.md)**
+- **[Full package description](docs/README.md)**
 
 ### For Researchers
-
-- **[Model Architecture](docs/Model_Architecture.md)** - Technical details
-- **[Jupyter Notebooks](notebooks/)** - Data analysis & validation code
+- **[Full version: technical description](docs/ICU%20DIGITAL%20TWIN%20-%20ПОВНА%20ВЕРСІЯ.md)**
+- **[Cardiac model in Streamlit](docs/Кардіо_модель_Streamlit.md)**
+- **[Validation notebook](Валідація_ФП_1_ipynb.ipynb)**
+- **[Conference slides](presentations/)**
 
 ---
 
-## 🔬 Research & Validation
+## 🤖 How It Was Built
 
-### Research & Validation
+This project was developed by a clinician (anaesthesiologist-intensivist), not a professional software engineer, with substantial help from AI coding assistants — primarily **Claude (Anthropic)**.
 
-**External Validation:**
-- VitalDB Dataset: 6,388 surgical patients
-- Mean AUC: 0.574 (Abdominal), 0.601 (Thoracic)
-- Performance across 5 surgical specialties
+**Author's role:** clinical problem definition, choice of complications and predictors, data preparation, interpretation of validation results, and checking all clinical content against current guidelines.
 
-**Conference Presentations & Educational Materials:**
-- BUS-18 Conference (2026) - Masterclass materials
-- Conference slides available in [presentations/](presentations/)
-- Educational tutorials and clinical case studies in [notebooks/](notebooks/)
+**AI assistant's role:**
+- writing the code for data preparation, model training and validation (scikit-learn);
+- adapting VitalDB data for external validation;
+- building the Streamlit web application (input forms, risk visualization, disclaimer gate);
+- auditing the VTE recommendations against ESAIC 2024 and implementing the corrections;
+- setting up the GitHub repository, Streamlit Cloud deployment and documentation.
+
+All clinical content was reviewed by the author; final decisions on every change were made by the author.
 
 ---
 
@@ -355,30 +258,18 @@ Mazur, A. P. (2026). Digital Twin ICU: Machine learning prediction of postoperat
 
 ---
 
-## 💬 Support & Community
+## 💬 Support & Feedback
 
-### Questions & Issues
 - **GitHub Issues**: [Report bugs or request features](https://github.com/paracelsus12-crypto/digital-twin-icu/issues)
-- **GitHub Discussions**: [Q&A and general discussion](https://github.com/paracelsus12-crypto/digital-twin-icu/discussions)
 - **Email**: paracelsus12@gmail.com
 
-### Contributing
-
-We welcome contributions! To contribute:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/improvement`)
-3. Make your changes
-4. Push to the branch (`git push origin feature/improvement`)
-5. Open a Pull Request
-
-[See CONTRIBUTING.md](CONTRIBUTING.md) for more details.
+Contributions are welcome: fork the repository, create a feature branch, and open a Pull Request.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details, including the disclaimer.
 
 MIT License allows:
 - ✅ Academic use
@@ -397,11 +288,11 @@ MIT License allows:
 - Department of Anesthesiology, Resuscitation and Extracorporeal Treatment Methods
 
 ### Data & Validation
-- **VitalDB Dataset**: Seoul National University Hospital
+- **VitalDB Dataset**: Seoul National University Hospital (CC BY 4.0)
 - [Lee HC, et al. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. Sci Data. 2022;9:279](https://doi.org/10.1038/s41597-022-01411-5)
 
 ### Technical Stack
-- **Python 3.8+**: [python.org](https://www.python.org)
+- **Python**: [python.org](https://www.python.org)
 - **scikit-learn**: [scikit-learn.org](https://scikit-learn.org)
 - **Streamlit**: [streamlit.io](https://streamlit.io)
 - **Pandas**: [pandas.pydata.org](https://pandas.pydata.org)
@@ -410,14 +301,13 @@ MIT License allows:
 
 ## 🔗 Related Resources
 
-### Ukrainian Resources
-- **[Virtual ICU Demo](https://github.com/paracelsus12-crypto/virtual-icu-demo)** - Related educational project
+### Related Projects
+- **[Virtual ICU Monitor](https://virtual-icu-react.vercel.app)** — ICU simulator with clinical scores and cardiac surgery modules ([source](https://github.com/paracelsus12-crypto/virtual-icu-react))
 
 ### External Links
 - [M.M. Amosov National Institute of Cardiovascular Surgery](https://www.cardiac.kiev.ua)
 - [Bogomolets National Medical University](https://www.nmu.ua)
 - [ESAIC (European Society of Anaesthesiology and Intensive Care)](https://www.esaic.org)
-- [BUS-18 Conference](https://anaesthesiaconference.kyiv.ua/)
 
 ---
 
@@ -428,25 +318,9 @@ MIT License allows:
 - Institution: M.M. Amosov National Institute of Cardiovascular Surgery, Kyiv
 - GitHub: [@paracelsus12-crypto](https://github.com/paracelsus12-crypto)
 
----
-
-## ⭐ Support This Project
-
-If you find Digital Twin ICU helpful, please:
-- ⭐ **Star the repository** on GitHub
-- 📢 **Share with colleagues** and friends
-- 📝 **Cite in your research**
-- 💬 **Provide feedback** via GitHub Issues
-- 🤝 **Contribute improvements**
+Using Digital Twin ICU in teaching, research, or a product? I'd be glad to hear about it.
 
 ---
 
-**Last Updated:** April 2026
-**Version:** 1.0.0 (Initial Public Release)
-**Status:** Active Development & Community Contributions Welcome 🚀
-
----
-
-## 🤝 Collaboration
-
-Using Digital Twin ICU in teaching, research, or a product? I'd be glad to hear about it — contact paracelsus12@gmail.com.
+**Last Updated:** December 2026
+**App Version:** 3.1

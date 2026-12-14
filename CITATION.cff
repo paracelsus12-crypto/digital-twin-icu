@@ -27,7 +27,7 @@ repository-artifact: 'https://github.com/paracelsus12-crypto/digital-twin-icu/re
 
 abstract: >-
   Digital Twin ICU is a comprehensive machine learning system containing
-  31 pre-trained Random Forest models for predicting postoperative complications
+  32 pre-trained Random Forest models for predicting postoperative complications
   across 5 surgical specialties (cardiac, abdominal, thoracic, vascular, orthopedic).
   The system predicts 6 universal complications (AKI, delirium, infection, respiratory)
   plus specialty-specific complications with externally validated performance

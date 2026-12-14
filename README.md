@@ -130,7 +130,7 @@ streamlit run web_app/streamlit_app_full.py
 
 ### For Users
 - **[Installation Guide](docs/Installation_Guide.md)** - Step-by-step setup
-- **[Hospital Integration](docs/Hospital_Integration.md)** - Integrate with EMR/EHR systems
+- **[Deployment Guide](docs/Hospital_Integration.md)** - Web, API and local deployment options
 - **[Clinical Examples](examples/)** - Real patient case studies
 - **[Ukrainian Documentation](docs/README_UA.md)** - Документація українською мовою
 

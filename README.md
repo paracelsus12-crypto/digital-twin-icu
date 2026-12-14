@@ -343,7 +343,7 @@ Digital Twin ICU can be integrated into hospital systems in multiple ways:
 
 ## 🌍 Citing This Work
 
-If you use Digital Twin ICU in your research or clinical practice, please cite:
+If you use Digital Twin ICU in your research or teaching, please cite:
 
 ### BibTeX
 ```bibtex

@@ -447,6 +447,6 @@ If you find Digital Twin ICU helpful, please:
 
 ---
 
-## 🎓 Educational License
+## 🤝 Collaboration
 
-This software is provided free for educational and non-profit use. For commercial licensing inquiries, please contact paracelsus12@gmail.com.
+Using Digital Twin ICU in teaching, research, or a product? I'd be glad to hear about it — contact paracelsus12@gmail.com.

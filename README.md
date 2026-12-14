@@ -6,7 +6,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://digital-twin-icu.streamlit.app)
 
-> ⚠️ **Disclaimer.** Digital Twin ICU is an educational and research tool. It is not a medical device and must not be used for clinical decision-making. Model performance on external data (VitalDB) is substantially lower than on training data — see [Model Performance](#-model-performance).
+> ⚠️ **Disclaimer.** Digital Twin ICU is an educational and research tool. It is not a medical device and must not be used for clinical decision-making. Model discrimination is modest (AUC 0.57–0.72 on held-out test data) — see [Model Performance](#-model-performance).
 
 ---
 
@@ -78,43 +78,63 @@ streamlit run web_app/streamlit_app_full.py
 
 ## 📊 Model Performance
 
+Internal performance is the AUC on a held-out test set (data not used for training), from [`data/metrics/all_surgery_metrics_v2.json`](data/metrics/all_surgery_metrics_v2.json). External validation was performed on VitalDB for three specialties.
+
 ### Cardiac Surgery Models
-| Complication | Training AUC | External Validation AUC |
+| Complication | Internal test AUC | External validation AUC (VitalDB) |
 |---|---|---|
-| Atrial Fibrillation (AF) | 0.935 | 0.72 |
-| Acute Kidney Injury (AKI) | 0.925 | 0.68 |
-| Delirium | 0.910 | 0.71 |
-| Low Cardiac Output (LCO) | 0.920 | 0.69 |
-| Infection | 0.913 | 0.65 |
-| Respiratory | 0.925 | 0.73 |
-| Stroke | 0.890 | 0.71 |
+| Atrial Fibrillation (AF) | 0.70 | 0.72 |
+| Acute Kidney Injury (AKI) | 0.71 | 0.68 |
+| Delirium | 0.61 | 0.71 |
+| Low Cardiac Output (LCO) | 0.64 | 0.69 |
+| Infection | 0.68 | 0.65 |
+| Respiratory | 0.58 | 0.73 |
+| Stroke | 0.58 | 0.71 |
 
 ### Abdominal Surgery Models
-| Complication | Training AUC | External Validation AUC |
+| Complication | Internal test AUC | External validation AUC (VitalDB) |
 |---|---|---|
-| Anastomotic Leak | 0.940 | 0.61 |
-| Acute Kidney Injury (AKI) | 0.914 | 0.58 |
-| Ileus | 0.920 | 0.52 |
-| Infection | 0.934 | 0.49 |
-| Delirium | 0.919 | 0.69 |
-| Respiratory | 0.907 | 0.55 |
-| VTE | 0.928 | 0.63 |
+| Anastomotic Leak | 0.66 | 0.61 |
+| Acute Kidney Injury (AKI) | 0.68 | 0.58 |
+| Ileus | 0.60 | 0.52 |
+| Infection | 0.67 | 0.49 |
+| Delirium | 0.64 | 0.69 |
+| Respiratory | 0.66 | 0.55 |
+| VTE | — *(v3 model, metrics pending)* | 0.63 |
 
 ### Thoracic Surgery Models
-| Complication | Training AUC | External Validation AUC |
+| Complication | Internal test AUC | External validation AUC (VitalDB) |
 |---|---|---|
-| Air Leak | 0.921 | 0.59 |
-| Atelectasis | 0.928 | 0.64 |
-| Acute Kidney Injury (AKI) | 0.925 | 0.59 |
-| Delirium | 0.910 | 0.62 |
-| Infection | 0.913 | 0.53 |
-| Respiratory | 0.909 | 0.64 |
+| Air Leak | 0.58 | 0.59 |
+| Atelectasis | 0.63 | 0.64 |
+| Acute Kidney Injury (AKI) | 0.72 | 0.59 |
+| Delirium | 0.68 | 0.62 |
+| Infection | 0.61 | 0.53 |
+| Respiratory | 0.62 | 0.64 |
 
-External validation tables for vascular and orthopedic models are in preparation. Per-model metrics are stored in [`data/metrics/`](data/metrics/).
+### Vascular Surgery Models
+| Complication | Internal test AUC |
+|---|---|
+| Amputation | 0.63 |
+| Thrombosis | 0.60 |
+| Acute Kidney Injury (AKI) | 0.71 |
+| Delirium | 0.70 |
+| Infection | 0.57 |
+| Respiratory | 0.65 |
+
+### Orthopedic Surgery Models
+| Complication | Internal test AUC |
+|---|---|
+| Prosthetic Joint Infection (PJI) | 0.64 |
+| VTE | 0.59 |
+| Acute Kidney Injury (AKI) | 0.62 |
+| Delirium | 0.66 |
+| Infection | 0.60 |
+| Respiratory | 0.63 |
 
 ### Interpreting these results
 
-External validation was performed on the open **VitalDB** dataset (6,388 surgical patients, Seoul National University Hospital). External AUCs (0.49–0.73) are markedly lower than training AUCs, indicating limited transferability between populations and clinical practices. This is a key limitation and the main focus of further work: recalibration and retraining on broader multicentre data.
+Discrimination is **modest**: internal test AUCs range from 0.57 to 0.72, and external AUCs on VitalDB (6,388 surgical patients, Seoul National University Hospital) range from 0.49 to 0.73. Several models perform close to chance on external data. The models are therefore suitable for teaching how perioperative risk factors combine, but not for individual risk prediction. Improving discrimination and calibration on larger multicentre data is the main focus of further work.
 
 ---
 

@@ -11,7 +11,7 @@
 
 ## 🎯 Overview
 
-**Digital Twin ICU** is a comprehensive machine learning system for predicting postoperative complications in surgical patients. The system contains **31 pre-trained Random Forest models** predicting major complications across **5 surgical specialties**:
+**Digital Twin ICU** is a comprehensive machine learning system for predicting postoperative complications in surgical patients. The system contains **32 pre-trained Random Forest models** predicting major complications across **5 surgical specialties**:
 
 - 🫀 **Cardiac Surgery** (7 models)
 - 🏥 **Abdominal Surgery** (7 models)

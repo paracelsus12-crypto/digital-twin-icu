@@ -322,7 +322,7 @@ MIT License allows:
 ## 🔗 Related Resources
 
 ### Related Projects
-- **[Virtual ICU Monitor](https://virtual-icu-react.vercel.app)** — ICU simulator with clinical scores and cardiac surgery modules ([source](https://github.com/paracelsus12-crypto/virtual-icu-react))
+- **[V-ICU | Virtual Cardiac ICU](https://virtual-cardiac-icu.vercel.app)** — cardiac surgery ICU simulator with training scenarios for interns ([source](https://github.com/paracelsus12-crypto/virtual-cardiac-icu))
 
 ### External Links
 - [M.M. Amosov National Institute of Cardiovascular Surgery](https://www.cardiac.kiev.ua)

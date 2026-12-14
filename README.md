@@ -307,10 +307,10 @@ digital-twin-icu/
 - **[Clinical Cases](notebooks/05_Clinical_Cases.ipynb)** - Real patient scenarios
 - **[Case Testing](docs/Кейси_тест.md)** - Test your clinical judgment
 
-### For Hospital Staff
+### For Educators
 
-- **[Hospital Integration](docs/Hospital_Integration.md)** - How to use in your hospital
-- **[Implementation Guide](examples/)** - Step-by-step implementation
+- **[Deployment Guide](docs/Hospital_Integration.md)** - How to run the app for teaching sessions
+- **[Implementation Guide](examples/)** - Step-by-step examples
 - **[FAQ & Troubleshooting](docs/FAQ.md)** - Common questions
 
 ### For Researchers
